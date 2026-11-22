@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yoga Buddy</title>
+<style>
+  :root {
+    --ink: #242429;
+    --muted: #52545c;
+    --purple: #472d58;
+    --line: #e4dbe8;
+    --page: #f7f2f8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #efeaf2;
+    color: var(--ink);
+    font: 16px/1.45 Arial, Helvetica, sans-serif;
+  }
+  .frame {
+    max-width: 1100px;
+    margin: 28px auto;
+    background: white;
+    border: 1px solid var(--line);
+    min-height: 720px;
+  }
+  header.app { background: var(--purple); color: white; padding: 18px 28px 14px; }
+  header.app .brand { font-size: 13px; letter-spacing: 0.08em; }
+  header.app h1 { margin: 4px 0 0; font-size: 22px; }
+  nav { display: flex; gap: 18px; padding: 10px 28px; background: #3b2449; color: #f3eaf6; font-size: 14px; }
+  nav a { color: inherit; text-decoration: none; opacity: 0.7; }
+  nav .on { opacity: 1; font-weight: 700; border-bottom: 2px solid white; }
+  main { padding: 32px 28px; background: var(--page); min-height: 620px; }
+  h2 { margin: 0 0 6px; font-size: 26px; }
+  .lead { margin: 0 0 22px; color: var(--muted); }
+  .tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; }
+  a.task {
+    display: block;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 22px 20px 18px;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.task:hover { border-color: var(--purple); }
+  a.task strong { display: block; font-size: 18px; margin-bottom: 6px; }
+  a.task span { color: var(--muted); }
+  a.task em {
+    display: block;
+    margin-top: 16px;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--purple);
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <header class="app">
+      <div class="brand">YOGA BUDDY</div>
+      <h1>STUDIO STAFF</h1>
+    </header>
+    <nav>
+      <span class="on">Home</span>
+      <a href="fig_2_3_register_customer.html">Register</a>
+      <a href="fig_2_4_record_pass_sale.html">Sales</a>
+      <a href="fig_2_5_schedule.html">Schedule</a>
+      <a href="fig_2_6_sales_report.html">Sales report</a>
+      <a href="fig_2_7_attendance_report.html">Attendance</a>
+    </nav>
+    <main>
+      <h2>Front desk</h2>
+      <p class="lead">Start a registration or a pass sale.</p>
+      <div class="tasks">
+        <a class="task" href="fig_2_3_register_customer.html">
+          <strong>Register a customer</strong>
+          <span>Save a name and date of birth before an age-based sale.</span>
+          <em>Open</em>
+        </a>
+        <a class="task" href="fig_2_4_record_pass_sale.html">
+          <strong>Record a pass sale</strong>
+          <span>Price a 4-class, 10-class, or unlimited pass, then confirm payment.</span>
+          <em>Open</em>
+        </a>
+        <a class="task" href="fig_2_5_schedule.html">
+          <strong>Schedule a class</strong>
+          <span>Create, change, or cancel a class after the instructor and room checks.</span>
+          <em>Open</em>
+        </a>
+        <a class="task" href="fig_2_6_sales_report.html">
+          <strong>Review sales</strong>
+          <span>Amount, rate, payment, and confirmation. No attendance column.</span>
+          <em>Open</em>
+        </a>
+        <a class="task" href="fig_2_7_attendance_report.html">
+          <strong>Review attendance</strong>
+          <span>Class, time, instructor, room, headcount, and admission. No revenue.</span>
+          <em>Open</em>
+        </a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

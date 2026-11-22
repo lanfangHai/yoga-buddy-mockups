@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figure 2.4. Record a Pass Sale</title>
+<style>
+  :root {
+    --ink: #242429;
+    --muted: #52545c;
+    --purple: #472d58;
+    --line: #e4dbe8;
+    --page: #f7f2f8;
+    --bad: #8c2f39;
+    --bad-bg: #fdecee;
+    --ok: #1f6b45;
+    --ok-bg: #eef8f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #efeaf2;
+    color: var(--ink);
+    font: 16px/1.45 Arial, Helvetica, sans-serif;
+  }
+  .preview {
+    max-width: 1100px;
+    margin: 16px auto 0;
+    padding: 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .preview a { color: var(--purple); margin-right: 14px; }
+  .frame {
+    max-width: 1100px;
+    margin: 12px auto 28px;
+    background: white;
+    border: 1px solid var(--line);
+    min-height: 780px;
+  }
+  header.app { background: var(--purple); color: white; padding: 18px 28px 14px; }
+  header.app .brand { font-size: 13px; letter-spacing: 0.08em; }
+  header.app h1 { margin: 4px 0 0; font-size: 22px; }
+  nav { display: flex; gap: 18px; padding: 10px 28px; background: #3b2449; color: #f3eaf6; font-size: 14px; }
+  nav a, nav span { color: inherit; text-decoration: none; opacity: 0.7; }
+  nav .on { opacity: 1; font-weight: 700; border-bottom: 2px solid white; }
+  main { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; padding: 28px; background: var(--page); }
+  .card { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px 22px; }
+  .span { grid-column: 1 / -1; }
+  h2 { margin: 0 0 4px; font-size: 22px; }
+  .lead, .note { color: var(--muted); }
+  .lead { margin: 0 0 12px; }
+  .who { background: #f3eaf6; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; }
+  .who strong { display: block; }
+  label { display: block; font-weight: 700; font-size: 13px; margin: 12px 0 6px; }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    font: inherit;
+    border: 1px solid #cfc3d6;
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: white;
+    color: var(--ink);
+  }
+  input[readonly] { background: #f6f4f8; }
+  .find-row { display: flex; gap: 8px; align-items: center; }
+  .find-row input { flex: 1; }
+  .find-row button { width: auto; margin: 0; padding: 8px 14px; }
+  .matches { display: grid; gap: 8px; margin-top: 12px; }
+  .matches button {
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-weight: 400;
+  }
+  .choices { display: grid; gap: 8px; margin-top: 8px; }
+  .choices label {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+    font-weight: 400;
+    font-size: 15px;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .choices small { color: var(--muted); }
+  .banner { border-radius: 6px; padding: 10px 12px; margin: 12px 0 0; font-size: 14px; }
+  .banner.bad { background: var(--bad-bg); color: var(--bad); }
+  .banner.ok { background: var(--ok-bg); color: var(--ok); }
+  .banner a { color: inherit; }
+  .row { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0; }
+  .money { font-size: 28px; font-weight: 700; margin: 4px 0 8px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin-top: 8px; }
+  button {
+    margin-top: 14px;
+    width: 100%;
+    font: inherit;
+    font-weight: 700;
+    background: var(--purple);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .footnote { grid-column: 1 / -1; color: var(--muted); font-size: 13px; margin: 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <p class="preview">Figure 2.4. Find a customer, choose a pass, then click the button. A sample on this figure is not a studio record.
+    <a href="index.html">Home</a>
+  </p>
+  <div class="frame">
+    <header class="app">
+      <div class="brand">YOGA BUDDY</div>
+      <h1>STUDIO STAFF</h1>
+    </header>
+    <nav>
+      <a href="index.html">Home</a>
+      <span class="on">Sales</span>
+      <a href="fig_2_3_register_customer.html">Register</a>
+      <span>Check-in</span>
+      <span>Schedule</span>
+    </nav>
+    <main>
+      <section class="card span">
+        <h2>Find customer</h2>
+        <p class="lead">Enter a name or a customer number. The sale continues only after one stored record is selected.</p>
+        <label for="query">Name or customer number</label>
+        <div class="find-row">
+          <input id="query" type="text" placeholder="Maya Ellis, or 0148">
+          <button id="find" type="button">Find</button>
+        </div>
+        <div id="lookup"></div>
+      </section>
+      <section class="card hidden" id="sale-card">
+        <h2>New pass sale</h2>
+        <p class="lead">The date of birth comes from the selected record. Payment means money already collected at the studio.</p>
+        <div class="who">
+          <strong id="who"></strong>
+          <span class="note" id="dob-note"></span>
+        </div>
+        <label for="dob">Date of birth on the stored record</label>
+        <input id="dob" type="date" readonly>
+        <label for="sale-date">Sale date</label>
+        <input id="sale-date" type="text" readonly value="21 November 2026, illustrative">
+        <label>Pass</label>
+        <div class="choices" id="choices">
+          <label><input type="radio" name="pass" value="4" checked> <span>4-class pass<br><small>1 month</small></span><span data-price="4"></span></label>
+          <label><input type="radio" name="pass" value="10"> <span>10-class pass<br><small>3 months</small></span><span data-price="10"></span></label>
+          <label><input type="radio" name="pass" value="unl"> <span>Unlimited pass<br><small>3 months</small></span><span data-price="unl"></span></label>
+        </div>
+      </section>
+      <section class="card hidden" id="summary-card">
+        <h2>Sale summary</h2>
+        <div class="row"><span>Age on sale date</span><strong id="age">—</strong></div>
+        <div class="row"><span>Rate</span><strong id="rate">—</strong></div>
+        <div class="row"><span id="product-name">4-class pass</span><span id="term">1 month</span></div>
+        <div class="money" id="amount">—</div>
+        <label for="method">Payment method</label>
+        <select id="method">
+          <option>Card</option>
+          <option>Cash</option>
+          <option>Other, already collected</option>
+        </select>
+        <label class="check"><input id="collected" type="checkbox"> Payment collected at the studio</label>
+        <button id="issue" type="button">Record payment and issue pass</button>
+        <div id="result" class="banner hidden"></div>
+        <p class="note" id="credits"></p>
+      </section>
+      <p class="footnote">A $20 drop-in is recorded at check-in, not as a multi-class pass on this screen. Validity is the product duration. This figure does not set the pass start date. Sample records are not Sprint 1 facts, except Maya Ellis and customer #0148.</p>
+    </main>
+  </div>
+<script>
+const KEY = "yb-sample-customers";
+const SALE_DAY = "2026-11-21";
+const SEED = [
+  { id: "0148", name: "Maya Ellis", dob: "1964-11-21", note: "Sprint 1 customer. The date of birth is a sample, not from the report." },
+  { id: "0000", name: "Sample record", dob: "", note: "Figure sample only. An existing record with no date of birth. Not a Sprint 1 person." },
+  { id: "0001", name: "Sample record, later birth date", dob: "2026-11-22", note: "Figure sample only. The date of birth is after the sample sale date. Not a Sprint 1 person." }
+];
+const PRODUCTS = {
+  "4": { name: "4-class pass", term: "1 month", standard: 70, senior: 60, credits: "Initial credits: 4." },
+  "10": { name: "10-class pass", term: "3 months", standard: 140, senior: 120, credits: "Initial credits: 10." },
+  unl: { name: "Unlimited pass", term: "3 months", standard: 400, senior: 360, credits: "No class credit is deducted." }
+};
+const sale = new Date(2026, 10, 21);
+const lookup = document.getElementById("lookup");
+const result = document.getElementById("result");
+
+function loadCustomers() {
+  const raw = sessionStorage.getItem(KEY);
+  const stored = raw ? JSON.parse(raw) : [];
+  let changed = !raw;
+  SEED.forEach(sample => {
+    if (!stored.some(row => row.id === sample.id)) {
+      stored.unshift(sample);
+      changed = true;
+    }
+  });
+  if (changed) sessionStorage.setItem(KEY, JSON.stringify(stored));
+  return stored;
+}
+
+function ageOn(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  let age = sale.getFullYear() - y;
+  if (sale.getMonth() < (m - 1) || (sale.getMonth() === (m - 1) && sale.getDate() < d)) age -= 1;
+  return age;
+}
+
+function selectedProduct() {
+  return PRODUCTS[document.querySelector('input[name="pass"]:checked').value];
+}
+
+function hideSale() {
+  document.getElementById("sale-card").classList.add("hidden");
+  document.getElementById("summary-card").classList.add("hidden");
+  result.classList.add("hidden");
+}
+
+function showPrice() {
+  result.classList.add("hidden");
+  document.getElementById("credits").textContent = "The amount stays read-only. Click the button to record the sale.";
+  const dob = document.getElementById("dob").value;
+  if (!dob || dob > SALE_DAY) return null;
+  const age = ageOn(dob);
+  const senior = age >= 62;
+  document.getElementById("age").textContent = String(age);
+  document.getElementById("rate").textContent = senior ? "Senior (age 62+)" : "Standard";
+  Object.entries(PRODUCTS).forEach(([key, item]) => {
+    document.querySelector('[data-price="' + key + '"]').textContent = "$" + (senior ? item.senior : item.standard);
+  });
+  const item = selectedProduct();
+  const price = senior ? item.senior : item.standard;
+  document.getElementById("product-name").textContent = item.name;
+  document.getElementById("term").textContent = item.term;
+  document.getElementById("amount").textContent = "$" + price.toFixed(2);
+  return { item, price };
+}
+
+function selectCustomer(person) {
+  const note = document.getElementById("dob-note");
+  document.getElementById("who").textContent = person.name + " / customer #" + person.id;
+  note.textContent = person.note || "";
+  if (!person.dob) {
+    hideSale();
+    lookup.innerHTML = '<div class="banner bad">Data is incomplete. This stored record has no date of birth, so the sale is blocked until the record is corrected. Do not create a second customer. No pass is issued.</div>';
+    return;
+  }
+  if (person.dob > SALE_DAY) {
+    hideSale();
+    lookup.innerHTML = '<div class="banner bad">This date of birth is after the sale date. No price is calculated. No pass is issued.</div>';
+    return;
+  }
+  lookup.innerHTML = "";
+  document.getElementById("dob").value = person.dob;
+  document.getElementById("sale-card").classList.remove("hidden");
+  document.getElementById("summary-card").classList.remove("hidden");
+  document.getElementById("collected").checked = false;
+  showPrice();
+}
+
+function findCustomers() {
+  const query = document.getElementById("query").value.trim().toLowerCase();
+  hideSale();
+  if (!query) {
+    lookup.innerHTML = '<div class="banner bad">Enter a name or a customer number.</div>';
+    return;
+  }
+  const matches = loadCustomers().filter(person =>
+    person.name.toLowerCase().includes(query) || person.id.includes(query.replace(/^#/, ""))
+  );
+  if (!matches.length) {
+    lookup.innerHTML = '<div class="banner bad">No customer matches. This sale does not continue and does not issue a pass. <a href="fig_2_3_register_customer.html">Register a new customer</a>, then start the sale again.</div>';
+    return;
+  }
+  const list = document.createElement("div");
+  list.className = "matches";
+  matches.forEach(person => {
+    const button = document.createElement("button");
+    button.type = "button";
+    const born = person.dob ? person.dob : "no date of birth";
+    button.textContent = person.name + " · #" + person.id + " · " + born;
+    button.addEventListener("click", () => selectCustomer(person));
+    list.appendChild(button);
+  });
+  lookup.innerHTML = "";
+  lookup.appendChild(list);
+}
+
+document.getElementById("find").addEventListener("click", findCustomers);
+document.getElementById("query").addEventListener("keydown", event => {
+  if (event.key === "Enter") findCustomers();
+});
+document.getElementById("issue").addEventListener("click", () => {
+  const priced = showPrice();
+  result.classList.remove("hidden");
+  if (!priced) {
+    result.className = "banner bad";
+    result.textContent = "No price is calculated. No pass is issued.";
+    document.getElementById("credits").textContent = "";
+    return;
+  }
+  if (!document.getElementById("collected").checked) {
+    result.className = "banner bad";
+    result.textContent = "The sale stays unconfirmed. No pass is issued.";
+    document.getElementById("credits").textContent = "";
+    return;
+  }
+  result.className = "banner ok";
+  result.textContent = "Pass issued with this sale. Sample only. Charged amount stored: $" + priced.price.toFixed(2) + ".";
+  document.getElementById("credits").textContent = priced.item.credits + " Validity: " + priced.item.term + ". Start date is not set.";
+});
+document.querySelectorAll('input[name="pass"]').forEach(radio => radio.addEventListener("change", showPrice));
+document.getElementById("collected").addEventListener("change", () => result.classList.add("hidden"));
+loadCustomers();
+</script>
+</body>
+</html>
